@@ -236,6 +236,10 @@ class SearchMemoryRequest:
     filters: dict[str, Any] = field(default_factory=dict)
 
 
+MAX_GET_CONTEXT_LIMIT = 5
+MAX_GET_CONTEXT_MEMORY_ITEMS_PER_EPISODE_LIMIT = 5
+
+
 @dataclass(slots=True, frozen=True)
 class GetContextRequest:
     """Request shape for future memory context retrieval."""
@@ -244,12 +248,12 @@ class GetContextRequest:
     workspace_id: str | None = None
     workflow_instance_id: str | None = None
     ticket_id: str | None = None
-    limit: int = 10
-    memory_items_per_episode_limit: int = 10
+    limit: int = MAX_GET_CONTEXT_LIMIT
+    memory_items_per_episode_limit: int = MAX_GET_CONTEXT_MEMORY_ITEMS_PER_EPISODE_LIMIT
     include_episodes: bool = True
     include_memory_items: bool = True
     include_summaries: bool = True
-    primary_only: bool = False
+    primary_only: bool = True
 
 
 GetMemoryContextRequest = GetContextRequest

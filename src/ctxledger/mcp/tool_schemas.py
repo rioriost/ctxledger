@@ -299,7 +299,9 @@ MEMORY_GET_CONTEXT_TOOL_SCHEMA = McpToolSchema(
         "limit": {
             "type": "integer",
             "minimum": 1,
-            "description": "Maximum number of context items to return.",
+            "maximum": 5,
+            "default": 5,
+            "description": "Maximum number of context items to return. Values above 5 are clamped.",
         },
         "include_episodes": {
             "type": "boolean",
@@ -315,6 +317,7 @@ MEMORY_GET_CONTEXT_TOOL_SCHEMA = McpToolSchema(
         },
         "primary_only": {
             "type": "boolean",
+            "default": True,
             "description": "Whether to return only the primary grouped \
             surface and omit compatibility-oriented fields.",
         },

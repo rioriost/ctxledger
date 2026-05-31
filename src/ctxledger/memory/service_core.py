@@ -1073,6 +1073,11 @@ class MemoryService(
             request.limit,
             feature=MemoryFeature.GET_CONTEXT,
         )
+        bounded_limit = min(request.limit, 5)
+        bounded_memory_items_per_episode_limit = min(
+            request.memory_items_per_episode_limit,
+            5,
+        )
 
         lookup_scope = "query"
         resolved_workflow_ids: tuple[UUID, ...] = ()
@@ -1113,13 +1118,13 @@ class MemoryService(
                 if callable(raw_workspace_lookup):
                     workspace_workflow_ids = raw_workspace_lookup(
                         request.workspace_id or "",
-                        limit=request.limit,
+                        limit=bounded_limit,
                     )
                 else:
                     workspace_workflow_ids = (
                         self._workflow_lookup.workflow_ids_by_workspace_id(
                             request.workspace_id or "",
-                            limit=request.limit,
+                            limit=bounded_limit,
                         )
                     )
 
@@ -1132,13 +1137,13 @@ class MemoryService(
                 if callable(raw_ticket_lookup):
                     ticket_workflow_ids = raw_ticket_lookup(
                         request.ticket_id or "",
-                        limit=request.limit,
+                        limit=bounded_limit,
                     )
                 else:
                     ticket_workflow_ids = (
                         self._workflow_lookup.workflow_ids_by_ticket_id(
                             request.ticket_id or "",
-                            limit=request.limit,
+                            limit=bounded_limit,
                         )
                     )
 
@@ -1149,7 +1154,7 @@ class MemoryService(
                     workflow_id
                     for workflow_id in workspace_workflow_ids
                     if workflow_id in ticket_workflow_id_set
-                )[: request.limit]
+                )[:bounded_limit]
             elif workspace_workflow_ids:
                 lookup_scope = "workspace"
                 resolver_ordered_workflow_ids = workspace_workflow_ids
@@ -1160,7 +1165,7 @@ class MemoryService(
         signal_ordered_workflow_ids = (
             self._order_workflow_ids_by_freshness_signals(
                 workflow_ids=resolver_ordered_workflow_ids,
-                limit=request.limit,
+                limit=bounded_limit,
             )
             if resolved_workflow_instance_id is None
             else resolved_workflow_ids
@@ -1195,7 +1200,7 @@ class MemoryService(
                 inherited_workspace_items = (
                     self._memory_item_repository.list_workspace_root_items(
                         raw_workspace_id,
-                        limit=request.limit,
+                        limit=bounded_limit,
                     )
                 )
 
@@ -1454,7 +1459,7 @@ class MemoryService(
             "workspace_id": resolved_workspace_id,
             "workflow_instance_id": resolved_workflow_instance_id,
             "ticket_id": request.ticket_id,
-            "limit": request.limit,
+            "limit": bounded_limit,
             "include_episodes": request.include_episodes,
             "include_memory_items": request.include_memory_items,
             "include_summaries": request.include_summaries,
@@ -2050,7 +2055,7 @@ class MemoryService(
 
         episodes = self._collect_episode_context(
             workflow_ids=resolved_workflow_ids,
-            limit=request.limit,
+            limit=bounded_limit,
         )
         episodes_before_query_filter = len(episodes)
         episode_explanations_before_query_filter = self._build_episode_explanations(
@@ -2063,7 +2068,7 @@ class MemoryService(
                 episodes=episodes,
                 include_memory_items=request.include_memory_items,
                 include_summaries=request.include_summaries,
-                memory_items_per_episode_limit=request.memory_items_per_episode_limit,
+                memory_items_per_episode_limit=bounded_memory_items_per_episode_limit,
             )
         )
 
@@ -2135,12 +2140,12 @@ class MemoryService(
 
         related_memory_items = self._collect_supports_related_memory_items(
             memory_item_details=memory_item_details,
-            limit=request.limit,
+            limit=bounded_limit,
         )
         graph_summary_related_memory_items = (
             self._collect_graph_summary_related_memory_items(
                 memory_item_details=memory_item_details,
-                limit=request.limit,
+                limit=bounded_limit,
             )
         )
         memory_context_groups = self._build_memory_context_groups(
