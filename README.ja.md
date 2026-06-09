@@ -1,5 +1,7 @@
 # ctxledger 日本語README
 
+廃止しました。
+
 ![Grafana overview](images/grafana.png)
 
 `ctxledger` は、AIエージェント向けの durable workflow runtime / memory system です。

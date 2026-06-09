@@ -1,5 +1,7 @@
 # ctxledger
 
+Obsoleted
+
 ![Grafana overview](images/grafana.png)
 
 Durable workflow runtime and memory system for AI agents.
