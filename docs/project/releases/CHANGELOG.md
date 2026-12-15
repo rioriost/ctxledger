@@ -18,6 +18,28 @@ The project currently follows a lightweight, human-maintained changelog style.
 - startup-time automatic AGE summary-graph refresh when derived graph readiness
   is missing, stale, or otherwise needs rebuild help after restart
 
+## [1.2.1]
+
+### Security
+
+- Upgraded locked dependencies in `uv.lock` and added `[tool.uv]`
+  `constraint-dependencies` floors in `pyproject.toml` to resolve all open
+  Dependabot security advisories:
+  - `anyio` `4.13.0` -> `4.16.0`
+  - `certifi` `2026.5.20` -> `2026.11.20`
+  - `cryptography` `48.0.0` -> `51.0.1` (with `cffi` `2.1.1` and `msal` `1.40.0`)
+  - `pyjwt` `2.13.0` -> `2.15.1`
+  - `starlette` `1.2.1` -> `1.10.0`
+  - `urllib3` `2.7.0` -> `2.8.1`
+
+### Changed
+
+- Bounded `memory_get_context` retrieval limits to at most `5` items with
+  `primary_only=True` by default so returned context stays compact.
+- Bumped application version metadata (`pyproject.toml`, `uv.lock`,
+  `docker/docker-compose.yml`, and `docker/docker-compose.small-auth.yml`) from
+  `1.2.0` to `1.2.1`.
+
 ## [1.2.0]
 
 ### Added

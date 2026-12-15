@@ -1,6 +1,6 @@
 [project]
 name = "ctxledger"
-version = "1.2.0"
+version = "1.2.1"
 description = "Durable Workflow Runtime and Multi-Layer Memory for AI Agents"
 readme = { file = "README.md", content-type = "text/markdown" }
 authors = [
@@ -45,3 +45,13 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+
+[tool.uv]
+constraint-dependencies = [
+  "anyio>=4.14.2",
+  "certifi>=2026.10.18",
+  "cryptography>=50.0.0",
+  "pyjwt>=2.15.0",
+  "starlette>=1.3.1",
+  "urllib3>=2.8.0",
+]

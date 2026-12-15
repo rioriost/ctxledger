@@ -10,7 +10,7 @@ services:
         condition: service_healthy
     environment:
       CTXLEDGER_APP_NAME: ctxledger
-      CTXLEDGER_APP_VERSION: 1.2.0
+      CTXLEDGER_APP_VERSION: 1.2.1
       CTXLEDGER_ENV: docker
       CTXLEDGER_DATABASE_URL: postgresql://ctxledger:ctxledger@postgres:5432/ctxledger
       CTXLEDGER_TRANSPORT: http
@@ -169,7 +169,7 @@ services:
         condition: service_healthy
     environment:
       CTXLEDGER_APP_NAME: ctxledger
-      CTXLEDGER_APP_VERSION: 1.2.0
+      CTXLEDGER_APP_VERSION: 1.2.1
       CTXLEDGER_ENV: docker
       CTXLEDGER_DATABASE_URL: postgresql://ctxledger:ctxledger@postgres:5432/ctxledger
       CTXLEDGER_TRANSPORT: http
